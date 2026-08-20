@@ -1,36 +1,189 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Garasi Tracker
 
-## Getting Started
+Next.js full-stack + Supabase
 
-First, run the development server:
+Stacks:
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Supabase PostgreSQL
+- Supabase Auth
+- Supabase Storage
+- Server Actions untuk mutation
+- RLS untuk keamanan data
+- Lucide React seperti sekarang
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Structure
+```
+├── App Router
+├── UI / Tailwind
+├── Client Components
+│   └── Interaksi dashboard
+│
+├── Server Actions / Route Handlers
+│   └── CRUD kendaraan, servis, sparepart, dll
+│
+└── Supabase
+    ├── PostgreSQL Database
+    ├── Auth
+    ├── Storage → foto kendaraan
+    └── Row Level Security
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database Structure 
+```
+profiles
+└── id
+    name
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+vehicles
+├── id
+├── user_id
+├── type                 -- Mobil / Motor
+├── plate
+├── color
+├── year
+├── model
+├── cc
+├── fuel
+├── owner
+├── vin
+├── engine_no
+├── stnk_date
+├── insurance
+├── insurance_policy
+├── towing_number
+├── document_location
+├── avg_daily_km
+└── image_url
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+vehicle_odometer_logs
+├── id
+├── vehicle_id
+├── odometer
+└── recorded_at
 
-## Learn More
+spare_parts
+├── id
+├── vehicle_id
+├── name
+├── last_service_km
+├── max_life_km
+├── last_service_date
+└── estimated_price
 
-To learn more about Next.js, take a look at the following resources:
+service_histories
+├── id
+├── vehicle_id
+├── part_name
+├── service_date
+├── odometer
+├── mechanic_notes
+└── cost
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+symptoms
+├── id
+├── vehicle_id
+├── title
+├── severity
+├── status
+├── date
+└── note
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+service_checklists
+├── id
+├── vehicle_id
+├── package
+├── item
+└── checked
 
-## Deploy on Vercel
+oil_reminders
+├── id
+├── vehicle_id
+├── name
+├── last_date
+├── max_months
+└── note
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+driver_licenses
+├── id
+├── user_id
+├── type
+├── number
+└── expiry_date
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+expenses
+├── id
+├── vehicle_id
+├── category
+├── description
+├── amount
+└── expense_date
+```
+
+## Split Component 
+
+```
+App
+├── Navbar
+├── Main Menu
+├── Dashboard
+├── Sub Menu
+├── Official Detail
+├── Odometer
+├── Sparepart
+├── Troubleshoot
+├── Oil Reminder
+├── Checklist
+├── Service History
+├── Expense
+├── Driver License
+└── Emergency
+
+app/
+├── page.tsx
+├── dashboard/
+│   └── page.tsx
+│
+├── vehicles/
+│   └── [vehicleId]/
+│       ├── page.tsx
+│       ├── spareparts/
+│       ├── services/
+│       ├── symptoms/
+│       └── expenses/
+│
+└── api/
+
+components/
+├── layout/
+│   ├── Navbar.tsx
+│   └── VehicleSwitcher.tsx
+│
+├── dashboard/
+│   ├── VehicleHero.tsx
+│   ├── ExpenseChart.tsx
+│   ├── SmartAlert.tsx
+│   └── SparepartHealth.tsx
+│
+├── vehicles/
+│   ├── VehicleInfo.tsx
+│   ├── OdometerForm.tsx
+│   ├── SparepartList.tsx
+│   ├── SymptomList.tsx
+│   ├── ServiceHistory.tsx
+│   └── ...
+│
+└── ui/
+
+lib/
+├── supabase/
+│   ├── client.ts
+│   └── server.ts
+│
+└── queries/
+    ├── vehicles.ts
+    ├── services.ts
+    ├── spareparts.ts
+    └── expenses.ts
+```
